@@ -1,3 +1,7 @@
+## [0.3.1] - 2026-12-24
+
+- Remove Ruby 4.1 upper-bound
+
 ## [0.3.0] - 2026-07-05
 
 - Wire up react router/nav
