@@ -29,8 +29,8 @@ RSpec.describe Foobara::Generators::EmptyTypescriptReactProjectGenerator::Genera
       "src/pages/NotFound.tsx"
     )
 
-    expect(result["public/robots.txt"]).to include("Sitemap: https://example.com/sitemap.xml")
-    expect(result["scripts/routes.ts"]).to include("export const SITE_URL = 'https://example.com'")
+    expect(result["public/robots.txt"].content).to include("Sitemap: https://example.com/sitemap.xml")
+    expect(result["scripts/routes.ts"].content).to include("export const SITE_URL = 'https://example.com'")
   end
 
   context "when a site_url is given" do
@@ -44,8 +44,8 @@ RSpec.describe Foobara::Generators::EmptyTypescriptReactProjectGenerator::Genera
     it "uses the site_url in the sitemap/robots.txt plumbing" do
       expect(outcome).to be_success
 
-      expect(result["public/robots.txt"]).to include("Sitemap: https://some-project.example.org/sitemap.xml")
-      expect(result["scripts/routes.ts"]).to include("export const SITE_URL = 'https://some-project.example.org'")
+      expect(result["public/robots.txt"].content).to include("Sitemap: https://some-project.example.org/sitemap.xml")
+      expect(result["scripts/routes.ts"].content).to include("export const SITE_URL = 'https://some-project.example.org'")
     end
   end
 end
